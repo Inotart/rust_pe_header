@@ -96,11 +96,11 @@ pub fn decode(
             optional_header.subsystem = read_u16_by_vec_u8(&date, pe_start + 96-4);
             optional_header.dll_characteristics = read_u16_by_vec_u8(&date, pe_start + 98-4);
             optional_header.size_of_stack_reserve = read_u32_by_vec_u8(&date, pe_start + 100-4);
-            optional_header.size_of_stack_commit = read_u32_by_vec_u8(&date, pe_start + 108-4);
-            optional_header.size_of_heap_reserve = read_u32_by_vec_u8(&date, pe_start + 116-4);
-            optional_header.size_of_heap_commit = read_u32_by_vec_u8(&date, pe_start + 124-4);
-            optional_header.loader_flags = read_u32_by_vec_u8(&date, pe_start + 132-4);
-            optional_header.number_of_rva_and_sizes = read_u32_by_vec_u8(&date, pe_start + 136-4);
+            optional_header.size_of_stack_commit = read_u32_by_vec_u8(&date, pe_start + 100);
+            optional_header.size_of_heap_reserve = read_u32_by_vec_u8(&date, pe_start + 104);
+            optional_header.size_of_heap_commit = read_u32_by_vec_u8(&date, pe_start + 108);
+            optional_header.loader_flags = read_u32_by_vec_u8(&date, pe_start + 112);
+            optional_header.number_of_rva_and_sizes = read_u32_by_vec_u8(&date, pe_start + 116);
             // 解析 data_directory
             let mut data_directory: Vec<structs::data_directory::DataDirectory> = Vec::new();
             for ie in 0..16 {
@@ -110,8 +110,8 @@ pub fn decode(
                 };
                 let i = ie as usize;
                 data_directory_item.virtual_address =
-                    read_u32_by_vec_u8(&date, pe_start + 140 -4 + i * 8);
-                data_directory_item.size = read_u32_by_vec_u8(&date, pe_start + 144 -4+ i * 8);
+                    read_u32_by_vec_u8(&date, pe_start + 120 + i * 8);
+                data_directory_item.size = read_u32_by_vec_u8(&date, pe_start + 124 + i * 8);
                 data_directory.push(data_directory_item);
             }
             optional_header.data_directory = data_directory;
@@ -190,8 +190,8 @@ pub fn decode(
                 };
                 let i = ie as usize;
                 data_directory_item.virtual_address =
-                    read_u32_by_vec_u8(&date, pe_start + 140+8 + i * 8);
-                data_directory_item.size = read_u32_by_vec_u8(&date, pe_start + 144+8 + i * 8);
+                    read_u32_by_vec_u8(&date, pe_start + 136 + i * 8);
+                data_directory_item.size = read_u32_by_vec_u8(&date, pe_start + 140 + i * 8);
                 data_directory.push(data_directory_item);
             }
             optional_header64.data_directory = data_directory;

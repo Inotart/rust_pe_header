@@ -1,6 +1,6 @@
 [package]
 name = "rust_pe_header"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 description = "基于Rust的PE文件头解析库"
 authors = ["Inotart"]
