@@ -4,7 +4,7 @@ version = "0.1.2"
 edition = "2024"
 description = "基于Rust的PE文件头解析库"
 authors = ["Inotart"]
-license = "MIT"
+license-file = "LICENSE"
 repository = "https://github.com/Inotart/rust_pe_header"
 homepage = "https://github.com/Inotart/rust_pe_header"
 [dependencies]
